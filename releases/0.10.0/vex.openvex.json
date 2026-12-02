@@ -4,7 +4,7 @@
   "author": "Dave Finlay",
   "role": "Document Creator",
   "timestamp": "2026-10-29T22:22:54Z",
-  "version": 32,
+  "version": 33,
   "tooling": "securomatic",
   "statements": [
     {
@@ -740,8 +740,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-12-02T20:04:14Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+      "impact_statement": "The flaw affects tarfile only on Windows, and gift-exchange's image is Linux.",
+      "timestamp": "2026-12-02T21:50:43Z"
     },
     {
       "vulnerability": {
@@ -1192,8 +1194,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-12-02T20:04:14Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "gift-exchange never uses AES-SIV: apart from OpenSSL's own TLS code, which doesn't use it, nothing it runs calls OpenSSL's cipher functions, and no Python code it has asks for AES-SIV.",
+      "timestamp": "2026-12-02T21:50:43Z"
     },
     {
       "vulnerability": {
@@ -1485,8 +1489,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-12-02T20:04:14Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The flaw is in PAM's libeconf configuration handling, which Debian's libpam isn't built with; and gift-exchange doesn't use PAM at all.",
+      "timestamp": "2026-12-02T21:50:43Z"
     },
     {
       "vulnerability": {
@@ -2730,5 +2736,5 @@
       "timestamp": "2026-10-29T22:36:51Z"
     }
   ],
-  "last_updated": "2026-12-02T20:04:14Z"
+  "last_updated": "2026-12-02T21:50:43Z"
 }

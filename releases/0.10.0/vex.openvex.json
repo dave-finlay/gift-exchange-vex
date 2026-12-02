@@ -4,7 +4,7 @@
   "author": "Dave Finlay",
   "role": "Document Creator",
   "timestamp": "2026-10-29T22:22:54Z",
-  "version": 31,
+  "version": 32,
   "tooling": "securomatic",
   "statements": [
     {
@@ -671,8 +671,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "gift-exchange never calls PEM_X509_INFO_read_bio_ex with a stack of its own: nothing it runs imports it, and OpenSSL's own callers pass none.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -694,8 +696,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The flaw is in OpenSSL's QUIC stack, and gift-exchange doesn't use QUIC: its only use of Debian's OpenSSL is TLS over TCP, through CPython's ssl module, to send email.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -721,6 +725,23 @@
       "justification": "vulnerable_code_not_in_execute_path",
       "impact_statement": "The flaw is in OpenSSL's CMS encryption, which gift-exchange never uses: nothing in the product calls CMS, and OpenSSL's TLS doesn't use it.",
       "timestamp": "2026-11-11T23:42:29Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-107784"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/gift-exchange@sha256%3A8b2d76ad35c3038dca8afb0f3366f71d3759320fedf4cdddc9c953c7c9637922?repository_url=ghcr.io/dave-finlay/gift-exchange",
+          "subcomponents": [
+            {
+              "@id": "pkg:generic/python@3.13.16"
+            }
+          ]
+        }
+      ],
+      "status": "under_investigation",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -896,8 +917,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "gift-exchange doesn't use IMAP: nothing in the app, its dependencies or the standard library in the image imports imaplib.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -913,8 +936,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The flaw is in the gzip, tarfile and zipfile command-line tools (python -m tarfile and the like), which gift-exchange never runs.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -1149,7 +1174,7 @@
     },
     {
       "vulnerability": {
-        "name": "CVE-2026-121481"
+        "name": "CVE-2026-120666"
       },
       "products": [
         {
@@ -1168,7 +1193,32 @@
         }
       ],
       "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "timestamp": "2026-12-02T20:04:14Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-121481"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/gift-exchange@sha256%3A8b2d76ad35c3038dca8afb0f3366f71d3759320fedf4cdddc9c953c7c9637922?repository_url=ghcr.io/dave-finlay/gift-exchange",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libssl3t64@3.5.7-1~deb13u3?arch=arm64&distro=debian-13.7&upstream=openssl"
+            },
+            {
+              "@id": "pkg:deb/debian/openssl-provider-legacy@3.5.7-1~deb13u3?arch=arm64&distro=debian-13.7&upstream=openssl"
+            },
+            {
+              "@id": "pkg:deb/debian/openssl@3.5.7-1~deb13u3?arch=arm64&distro=debian-13.7"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "gift-exchange never calls EVP_EncodeBlock: nothing it runs imports it, and OpenSSL's TLS code never encodes a buffer anywhere near the size that overflows.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -1190,8 +1240,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "gift-exchange verifies no CMS or PKCS#7 messages and never turns on CRL checking, so the slow path can't be reached.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -1210,8 +1262,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "gift-exchange never converts text with the C library's CP949 converter: nothing it runs uses iconv, and its only locale is C.UTF-8.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -1230,8 +1284,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "gift-exchange never converts text with the C library's ISO-2022-CN- EXT converter: nothing it runs uses iconv, and its only locale is C.UTF-8.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -1269,8 +1325,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "gift-exchange never converts text with the C library's IBM1390 and IBM1399 converter: nothing it runs uses iconv, and its only locale is C.UTF-8.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -1286,8 +1344,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+      "impact_statement": "gift-exchange's only cookie jar is Anymail's requests session, which talks to one host, its email provider, and holds no cookies from anywhere else, so there's nothing a server could delete.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -1309,8 +1369,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The flaw is in OpenSSL's QUIC server, and gift-exchange is neither a QUIC endpoint nor a TLS server: its only use of Debian's OpenSSL is as a TLS client, to send email.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -1326,8 +1388,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+      "impact_statement": "gift-exchange decompresses zstd data only inside OpenSSL, for a TLS server's compressed certificate, and the result is only checked, never sent back, so a server can't see what leaked into it.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -1371,8 +1435,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "gift-exchange never calls the C library's glob function: Python's glob module is its own code, and nothing the product runs imports glob.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -1391,8 +1457,36 @@
           ]
         }
       ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The fix is to newgidmap, which isn't in the image: it ships in the uidmap package, and the image has only login.defs and passwd from shadow.",
+      "timestamp": "2026-12-02T20:04:14Z"
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-137898"
+      },
+      "products": [
+        {
+          "@id": "pkg:oci/gift-exchange@sha256%3A8b2d76ad35c3038dca8afb0f3366f71d3759320fedf4cdddc9c953c7c9637922?repository_url=ghcr.io/dave-finlay/gift-exchange",
+          "subcomponents": [
+            {
+              "@id": "pkg:deb/debian/libpam-modules-bin@1.7.0-5?arch=arm64&distro=debian-13.7&upstream=pam"
+            },
+            {
+              "@id": "pkg:deb/debian/libpam-modules@1.7.0-5?arch=arm64&distro=debian-13.7&upstream=pam"
+            },
+            {
+              "@id": "pkg:deb/debian/libpam-runtime@1.7.0-5?arch=all&distro=debian-13.7&upstream=pam"
+            },
+            {
+              "@id": "pkg:deb/debian/libpam0g@1.7.0-5?arch=arm64&distro=debian-13.7&upstream=pam"
+            }
+          ]
+        }
+      ],
       "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -1449,8 +1543,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+      "impact_statement": "The flaw lets someone who controls a cookie's attributes add others, and in gift-exchange every cookie's attributes come from settings the operator controls, never from a user.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -1592,8 +1688,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "gift-exchange never calls ssl.get_server_certificate: nothing in the app, its dependencies or the standard library in the image calls it.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -1677,8 +1775,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The over-read is in a TLS server's handling of a ClientHello, and gift-exchange is never a TLS server: Caddy terminates TLS in its own container.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -1694,8 +1794,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "The flaw is in Perl's Net::FTP, which isn't in the image: it ships in perl-modules, and the image has only perl-base.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -2280,8 +2382,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "The flaw is in OpenSSL's QUIC stream reassembly, and gift-exchange doesn't use QUIC: its only use of Debian's OpenSSL is TLS over TCP, through CPython's ssl module, to send email.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -2303,8 +2407,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "gift-exchange doesn't use DANE: nothing it runs imports OpenSSL's DANE functions, and it checks its email provider's certificate against certifi's bundle.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -2524,8 +2630,10 @@
           ]
         }
       ],
-      "status": "under_investigation",
-      "timestamp": "2026-11-27T21:13:36Z"
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "gift-exchange doesn't use DTLS: CPython's ssl module, its only user of Debian's OpenSSL, offers TLS over TCP only, and nothing it runs imports a DTLS method.",
+      "timestamp": "2026-12-02T20:04:14Z"
     },
     {
       "vulnerability": {
@@ -2622,5 +2730,5 @@
       "timestamp": "2026-10-29T22:36:51Z"
     }
   ],
-  "last_updated": "2026-11-27T21:13:36Z"
+  "last_updated": "2026-12-02T20:04:14Z"
 }
